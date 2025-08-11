@@ -1,0 +1,352 @@
+/* ===== RESET & BASE STYLES ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 2rem 0;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===== HEADER STYLES ===== */
+h1 {
+    text-align: center;
+    color: white;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.subtitle {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.1rem;
+    margin-bottom: 3rem;
+    font-weight: 300;
+}
+
+/* ===== CARDS GRID ===== */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    justify-items: center;
+}
+
+/* ===== FLIP CARD CONTAINER ===== */
+.flip-card {
+    width: 320px;
+    height: 400px;
+    background-color: transparent;
+    perspective: 1000px; /* Creates 3D perspective for the flip effect */
+}
+
+/* ===== FLIP CARD INNER CONTAINER ===== */
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s ease; /* Smooth flip animation */
+    transform-style: preserve-3d; /* Maintains 3D space during transformation */
+    cursor: pointer;
+}
+
+/* ===== FLIP EFFECT ON HOVER ===== */
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg); /* Flips the card 180 degrees on Y-axis */
+}
+
+/* ===== SHARED STYLES FOR FRONT AND BACK FACES ===== */
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden; /* Hides the back face when not flipped */
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+}
+
+.flip-card:hover .flip-card-front,
+.flip-card:hover .flip-card-back {
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== FRONT FACE STYLES ===== */
+.flip-card-front {
+    background: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-image {
+    height: 60%;
+    overflow: hidden;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.flip-card:hover .card-image img {
+    transform: scale(1.05); /* Subtle zoom effect on hover */
+}
+
+.card-content {
+    height: 40%;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+}
+
+.card-content h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+}
+
+.tagline {
+    font-size: 0.9rem;
+    color: #6c757d;
+    font-weight: 300;
+    line-height: 1.4;
+}
+
+/* ===== BACK FACE STYLES ===== */
+.flip-card-back {
+    background: linear-gradient(145deg, #2c3e50, #34495e);
+    color: white;
+    transform: rotateY(180deg); /* Pre-rotated so it appears correctly when flipped */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.back-content {
+    padding: 2rem;
+    text-align: center;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.back-content h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #ecf0f1;
+}
+
+.description {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #bdc3c7;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+}
+
+/* ===== SKILLS TAGS ===== */
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.skill-tag {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 400;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+.skill-tag:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+/* ===== CTA BUTTON ===== */
+.cta-button {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+}
+
+.cta-button:hover {
+    background: linear-gradient(135deg, #2980b9, #1f5582);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.6);
+}
+
+.cta-button:active {
+    transform: translateY(0);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+/* Tablet Styles */
+@media screen and (max-width: 768px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .cards-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+    }
+    
+    .flip-card {
+        width: 280px;
+        height: 360px;
+    }
+    
+    .back-content {
+        padding: 1.5rem;
+    }
+    
+    .description {
+        font-size: 0.9rem;
+    }
+}
+
+/* Mobile Styles */
+@media screen and (max-width: 480px) {
+    body {
+        padding: 1rem 0;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+        margin-bottom: 2rem;
+    }
+    
+    .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .flip-card {
+        width: 100%;
+        max-width: 300px;
+        height: 340px;
+    }
+    
+    .back-content {
+        padding: 1.2rem;
+    }
+    
+    .back-content h3 {
+        font-size: 1.3rem;
+    }
+    
+    .description {
+        font-size: 0.85rem;
+        margin-bottom: 1rem;
+    }
+    
+    .skills {
+        margin-bottom: 1rem;
+    }
+    
+    .skill-tag {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.6rem;
+    }
+    
+    .cta-button {
+        padding: 10px 20px;
+        font-size: 0.85rem;
+    }
+}
+
+/* Large Desktop Styles */
+@media screen and (min-width: 1200px) {
+    h1 {
+        font-size: 3rem;
+    }
+    
+    .subtitle {
+        font-size: 1.2rem;
+    }
+    
+    .cards-grid {
+        gap: 2.5rem;
+    }
+    
+    .flip-card {
+        width: 350px;
+        height: 420px;
+    }
+}
+
+/* ===== ACCESSIBILITY IMPROVEMENTS ===== */
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+    .flip-card-inner {
+        transition: none;
+    }
+    
+    .card-image img,
+    .skill-tag,
+    .cta-button {
+        transition: none;
+    }
+}
+
+/* Focus styles for keyboard navigation */
+.flip-card:focus-within .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.cta-button:focus {
+    outline: 2px solid #3498db;
+    outline-offset: 2px;
+}
